@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <clipPath id="round">
+      <rect width="512" height="512" rx="96" />
+    </clipPath>
+  </defs>
+  
+  <g clip-path="url(#round)">
+    <!-- Dark background -->
+    <rect width="512" height="512" fill="#050508" />
+    
+    <!-- "A" monogram — built from three thick strokes -->
+    <!-- Left leg -->
+    <rect x="148" y="168" width="44" height="220" rx="8"
+          transform="rotate(-14, 170, 390)" fill="#3b82f6" />
+    <!-- Right leg -->
+    <rect x="320" y="168" width="44" height="220" rx="8"
+          transform="rotate(14, 342, 390)" fill="#3b82f6" />
+    <!-- Crossbar -->
+    <rect x="187" y="270" width="138" height="36" rx="8" fill="#3b82f6" />
+    
+    <!-- Top negative-space cutout — clears the intersection above the crossbar -->
+    <rect x="200" y="110" width="112" height="130" rx="12" fill="#050508" />
+  </g>
+</svg>
