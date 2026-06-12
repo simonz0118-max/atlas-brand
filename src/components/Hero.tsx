@@ -1,104 +1,117 @@
 import { motion } from 'framer-motion'
 import { ArrowRight, ChevronDown } from 'lucide-react'
-import { useLang } from '../i18n/LanguageContext'
+import { useLang } from '../i18n/lang'
 import { t } from '../i18n/translations'
 
 const stagger = {
   hidden: {},
-  show: { transition: { staggerChildren: 0.12, delayChildren: 0.3 } },
+  show: { transition: { staggerChildren: 0.12, delayChildren: 0.2 } },
 }
 
 const fadeUp = {
-  hidden: { opacity: 0, y: 32 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.25, 0.1, 0.25, 1] } },
+  hidden: { opacity: 0, y: 28 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.65, ease: 'easeOut' as const } },
 }
 
 export function Hero() {
   const { lang } = useLang()
+
   const scrollTo = (href: string) => {
     const el = document.querySelector(href)
     if (el) el.scrollIntoView({ behavior: 'smooth' })
   }
 
-  const title = t('heroTitle', lang)
+  const facts = [
+    { label: t('heroMeta1Label', lang), value: t('heroMeta1Value', lang) },
+    { label: t('heroMeta2Label', lang), value: t('heroMeta2Value', lang) },
+    { label: t('heroMeta3Label', lang), value: t('heroMeta3Value', lang) },
+  ]
 
   return (
-    <section className="relative min-h-[100dvh] flex items-center justify-center overflow-hidden">
-      {/* Optional hero background image — place at public/images/hero-bg.jpg */}
-      <div
-        className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-20"
-        style={{ backgroundImage: 'url(/images/hero-bg.jpg)' }}
+    <section className="relative min-h-[88dvh] lg:min-h-[90dvh] flex items-center overflow-hidden bg-[#16130f]">
+      <img
+        src="/images/hero-bg.jpg"
+        alt=""
+        className="absolute inset-0 h-full w-full object-cover object-center opacity-70"
       />
+      <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(18,16,12,0.96)_0%,rgba(18,16,12,0.74)_42%,rgba(18,16,12,0.16)_100%)]" />
+      <div className="absolute inset-x-0 bottom-0 h-40 bg-[linear-gradient(0deg,#f3eee3_0%,rgba(243,238,227,0)_100%)]" />
 
-      {/* Grid overlay */}
-      <div className="absolute inset-0 hero-grid" />
-
-      {/* Gradient orbs */}
-      <div className="absolute top-1/4 sm:top-1/3 -left-32 sm:-left-48 w-64 sm:w-96 h-64 sm:h-96 bg-[#3b82f61a] rounded-full blur-[80px] sm:blur-[128px]" />
-      <div className="absolute bottom-1/3 sm:bottom-1/4 -right-24 sm:-right-48 w-48 sm:w-80 h-48 sm:h-80 bg-[#f59e0b14] rounded-full blur-[64px] sm:blur-[96px]" />
-
-      {/* Rotating geometric ring */}
-      <motion.div
-        animate={{ rotate: 360 }}
-        transition={{ duration: 60, repeat: Infinity, ease: 'linear' }}
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[280px] h-[280px] sm:w-[400px] sm:h-[400px] lg:w-[500px] lg:h-[500px] opacity-[0.06] pointer-events-none"
-      >
-        <svg viewBox="0 0 200 200" className="w-full h-full">
-          <circle cx="100" cy="100" r="96" fill="none" stroke="white" strokeWidth="0.5" strokeDasharray="4 12" />
-          <circle cx="100" cy="100" r="80" fill="none" stroke="white" strokeWidth="0.3" strokeDasharray="2 16" />
-          <circle cx="100" cy="100" r="64" fill="none" stroke="currentColor" strokeWidth="0.4" className="text-accent-light" strokeDasharray="3 10" />
-        </svg>
-      </motion.div>
-
-      {/* Content */}
-      <div className="relative z-10 max-w-4xl mx-auto px-5 sm:px-6 lg:px-8 py-20 sm:py-32 lg:py-40 text-center w-full">
-        <motion.div variants={stagger} initial="hidden" animate="show" className="space-y-5 sm:space-y-7">
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 pt-24 pb-16 sm:pt-28 sm:pb-20 lg:pt-32 lg:pb-24">
+        <motion.div
+          variants={stagger}
+          initial="hidden"
+          animate="show"
+          className="max-w-3xl"
+        >
           <motion.p
             variants={fadeUp}
-            className="text-[11px] sm:text-xs lg:text-sm font-medium tracking-[0.3em] uppercase text-accent-light"
+            className="text-[11px] sm:text-xs font-semibold uppercase text-[#d7aa62]"
           >
             {t('heroEyebrow', lang)}
           </motion.p>
 
-          <h1 className="font-display text-[2.25rem] sm:text-5xl lg:text-7xl xl:text-8xl leading-[1.12] sm:leading-[1.08] lg:leading-[1.06] tracking-tight text-white max-w-full break-words">
-            <motion.span variants={fadeUp}>
-              {title}
-            </motion.span>
-          </h1>
+          <motion.h1
+            variants={fadeUp}
+            className="mt-5 font-display text-[3.2rem] sm:text-6xl lg:text-8xl leading-none text-white"
+          >
+            {t('heroTitle', lang)}
+          </motion.h1>
 
           <motion.p
             variants={fadeUp}
-            className="max-w-md sm:max-w-lg lg:max-w-xl mx-auto text-sm sm:text-base lg:text-lg text-white/50 font-light leading-relaxed"
+            className="mt-6 max-w-2xl text-base sm:text-lg lg:text-xl text-white/75 leading-relaxed"
           >
             {t('heroSub', lang)}
           </motion.p>
 
-          <motion.div variants={fadeUp} className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 pt-1 sm:pt-3">
+          <motion.div
+            variants={fadeUp}
+            className="mt-8 flex flex-col sm:flex-row gap-3 sm:gap-4"
+          >
             <button
-              onClick={() => scrollTo('#features')}
-              className="group flex items-center gap-2 px-7 py-3 sm:px-8 sm:py-3.5 rounded-full bg-white text-[#050508] text-sm font-semibold hover:bg-accent-light hover:text-white transition-all duration-300 shadow-lg shadow-white/10 w-full sm:w-auto justify-center"
+              onClick={() => scrollTo('#specs')}
+              className="group inline-flex items-center justify-center gap-2 rounded-lg bg-[#f6efe1] px-6 py-3.5 text-sm font-semibold text-[#17140f] transition-colors hover:bg-[#d7aa62] hover:text-[#17140f] sm:w-auto"
             >
               {t('heroCta1', lang)}
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
             </button>
             <button
               onClick={() => scrollTo('#about')}
-              className="px-7 py-3 sm:px-8 sm:py-3.5 rounded-full border border-white/15 text-white/70 text-sm font-medium hover:border-white/30 hover:text-white transition-all duration-300 w-full sm:w-auto justify-center"
+              className="inline-flex items-center justify-center rounded-lg border border-white/25 px-6 py-3.5 text-sm font-semibold text-white/80 transition-colors hover:border-white/50 hover:text-white sm:w-auto"
             >
               {t('heroCta2', lang)}
             </button>
+          </motion.div>
+
+          <motion.div
+            variants={fadeUp}
+            className="mt-10 max-w-2xl border-y border-white/15 py-4"
+          >
+            <p className="text-[11px] font-semibold uppercase text-white/40">
+              {t('heroProofLabel', lang)}
+            </p>
+            <p className="mt-1 text-lg font-semibold text-white">{t('heroProofValue', lang)}</p>
+            <div className="mt-4 grid gap-4 sm:grid-cols-3">
+              {facts.map((fact) => (
+                <div key={fact.label}>
+                  <p className="text-[10px] font-semibold uppercase text-white/35">{fact.label}</p>
+                  <p className="mt-1 text-sm text-white/80">{fact.value}</p>
+                </div>
+              ))}
+            </div>
           </motion.div>
         </motion.div>
       </div>
 
       <motion.button
         onClick={() => scrollTo('#about')}
-        animate={{ y: [0, 8, 0] }}
+        animate={{ y: [0, 7, 0] }}
         transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
-        className="absolute bottom-6 sm:bottom-8 left-1/2 -translate-x-1/2 text-white/20 hover:text-white/50 transition-colors"
-        aria-label="Scroll"
+        className="absolute bottom-6 left-1/2 z-10 -translate-x-1/2 text-[#17140f]/50 transition-colors hover:text-[#17140f]"
+        aria-label={t('scrollLabel', lang)}
       >
-        <ChevronDown className="w-5 h-5" />
+        <ChevronDown className="h-5 w-5" />
       </motion.button>
     </section>
   )

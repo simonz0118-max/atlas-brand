@@ -1,18 +1,12 @@
-import { ExternalLink, MessageSquare, Link2, Globe } from 'lucide-react'
-import { useLang } from '../i18n/LanguageContext'
-import { t, translations, type Lang } from '../i18n/translations'
+import { ExternalLink, Globe, Link2, MessageSquare } from 'lucide-react'
+import { useLang } from '../i18n/lang'
+import { footerLinks, t, type Lang } from '../i18n/translations'
 
-const legalInfo = {
-  zh: 'NEOVORA SARL 253 rue Saint-Honoré, 75001 Paris — RCS Paris 992 495 937',
-  fr: 'NEOVORA SARL 253 rue Saint-Honoré, 75001 Paris — RCS Paris 992 495 937',
-  en: 'NEOVORA SARL 253 rue Saint-Honoré, 75001 Paris — RCS Paris 992 495 937',
-}
-
-function footerColLinks(lang: Lang) {
+function linksFor(lang: Lang) {
   return [
-    translations.footerLinkProducts.map((item) => item[lang]),
-    translations.footerLinkCompany.map((item) => item[lang]),
-    translations.footerLinkLegal.map((item) => item[lang]),
+    footerLinks.products.map((item) => item[lang]),
+    footerLinks.studio.map((item) => item[lang]),
+    footerLinks.info.map((item) => item[lang]),
   ]
 }
 
@@ -20,57 +14,55 @@ export function Footer() {
   const { lang } = useLang()
 
   const socialLinks = [
-    { icon: MessageSquare, href: '#', label: 'Message' },
-    { icon: Globe, href: '#', label: 'Web' },
-    { icon: Link2, href: '#', label: 'Links' },
-    { icon: ExternalLink, href: '#', label: 'External' },
+    { icon: MessageSquare, href: '#contact', label: t('socialMessage', lang) },
+    { icon: Globe, href: '#', label: t('socialWeb', lang) },
+    { icon: Link2, href: '#about', label: t('socialStudio', lang) },
+    { icon: ExternalLink, href: '#', label: t('socialPress', lang) },
   ]
 
   const cols = [
-    { heading: t('footerCol1', lang), links: footerColLinks(lang)[0] },
-    { heading: t('footerCol2', lang), links: footerColLinks(lang)[1] },
-    { heading: t('footerCol3', lang), links: footerColLinks(lang)[2] },
+    { heading: t('footerCol1', lang), links: linksFor(lang)[0] },
+    { heading: t('footerCol2', lang), links: linksFor(lang)[1] },
+    { heading: t('footerCol3', lang), links: linksFor(lang)[2] },
   ]
 
   return (
-    <footer className="border-t border-white/[0.04] bg-[#050508]">
+    <footer className="border-t border-white/10 bg-[#17140f]">
       <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-14 sm:py-16 lg:py-20">
-        <div className="grid grid-cols-2 lg:grid-cols-5 gap-8 sm:gap-10 lg:gap-16">
-          {/* Brand */}
-          <div className="col-span-2 space-y-4 sm:space-y-5">
-            <a href="#" className="text-lg font-bold tracking-[0.2em] uppercase text-white">
+        <div className="grid grid-cols-2 gap-8 sm:gap-10 lg:grid-cols-5 lg:gap-16">
+          <div className="col-span-2">
+            <a href="#" className="text-lg font-bold uppercase text-white">
               Atlas
             </a>
-            <p className="text-sm text-white/30 font-light leading-relaxed max-w-xs">
+            <p className="mt-5 max-w-sm text-sm leading-relaxed text-white/45">
               {t('footerBrand', lang)}
             </p>
-            <p className="text-[11px] sm:text-xs text-white/15 tracking-wide">
-              Une marque de NEOVORA
+            <p className="mt-4 text-xs text-[#d7aa62]/80">
+              {t('footerParentBrand', lang)}
             </p>
-            <div className="flex gap-3 pt-1">
+            <div className="mt-6 flex gap-3">
               {socialLinks.map((social) => (
                 <a
                   key={social.label}
                   href={social.href}
                   aria-label={social.label}
-                  className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-dark-800 flex items-center justify-center text-white/25 hover:text-white hover:bg-dark-700 transition-all duration-300"
+                  className="flex h-9 w-9 items-center justify-center rounded-lg bg-white/10 text-white/45 transition-colors hover:bg-white/15 hover:text-white"
                 >
-                  <social.icon className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                  <social.icon className="h-4 w-4" />
                 </a>
               ))}
             </div>
           </div>
 
-          {/* Link columns */}
           {cols.map((col) => (
-            <div key={col.heading} className="space-y-3 sm:space-y-4">
-              <p className="text-xs font-semibold tracking-[0.15em] uppercase text-white/50">
+            <div key={col.heading}>
+              <p className="text-xs font-semibold uppercase text-white/55">
                 {col.heading}
               </p>
-              <ul className="space-y-2.5 sm:space-y-3">
-                {col.links.map((link: string) => (
+              <ul className="mt-4 space-y-3">
+                {col.links.map((link) => (
                   <li key={link}>
-                    <a href="#" className="text-sm text-white/30 hover:text-white/70 transition-colors duration-200">
+                    <a href="#" className="text-sm text-white/40 transition-colors hover:text-white/80">
                       {link}
                     </a>
                   </li>
@@ -80,16 +72,15 @@ export function Footer() {
           ))}
         </div>
 
-        {/* Legal / bottom bar */}
-        <div className="mt-12 sm:mt-16 pt-6 sm:pt-8 border-t border-white/[0.04] space-y-3">
-          <p className="text-[10px] sm:text-xs text-white/10 leading-relaxed max-w-3xl">
-            {legalInfo[lang]}
+        <div className="mt-12 border-t border-white/10 pt-6 sm:mt-16 sm:pt-8">
+          <p className="max-w-4xl text-xs leading-relaxed text-white/30">
+            {t('footerLegalLine', lang)}
           </p>
-          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
-            <p className="text-xs text-white/15">
-              © {new Date().getFullYear()} ATLAS — Tous droits réservés.
+          <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+            <p className="text-xs text-white/30">
+              © {new Date().getFullYear()} ATLAS. {t('footerCopyright', lang)}
             </p>
-            <p className="text-xs text-white/15">{t('footerBottom', lang)}</p>
+            <p className="text-xs text-white/30">{t('footerBottom', lang)}</p>
           </div>
         </div>
       </div>
